@@ -70,6 +70,8 @@
   .tab .ic{font-size:14px;line-height:1}
   .tab.on{background:var(--brown);border-color:var(--brown);color:#FFF8EE;box-shadow:0 4px 12px rgba(139,74,30,.22)}
   .tab:active{transform:scale(.97)}
+  @media (max-width:380px){ .tab{font-size:10px} }
+  @media (max-width:344px){ .tabs{grid-template-columns:repeat(3,1fr)} }
 
   /* ── panels ── */
   .panel{display:none}

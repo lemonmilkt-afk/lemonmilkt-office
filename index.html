@@ -52,7 +52,7 @@
   /* ── tabs ── */
   .tabs{
     position:sticky;top:0;z-index:30;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
     background:rgba(250,245,238,.94);
     backdrop-filter:saturate(1.4) blur(10px);
     -webkit-backdrop-filter:saturate(1.4) blur(10px);
@@ -62,7 +62,7 @@
   .tab{
     appearance:none;border:1px solid var(--line);background:var(--sand2);
     color:#8A6A52;font-family:inherit;
-    font-size:11px;font-weight:700;letter-spacing:-.3px;
+    font-size:10.5px;font-weight:700;letter-spacing:-.4px;
     padding:9px 2px;border-radius:13px;
     display:flex;flex-direction:column;align-items:center;gap:3px;
     cursor:pointer;transition:background .18s,color .18s,transform .12s;
@@ -225,6 +225,62 @@
   .flag.soft{background:#F3F1EC;color:#8A7A66;border-color:#E6E0D6}
   .memo .head{flex:1;min-width:0}
 
+  /* ── blog performance ── */
+  .bhead{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+  .bic{
+    width:32px;height:32px;flex:0 0 32px;border-radius:11px;
+    background:var(--sand2);display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .bname{font-size:13px;font-weight:800;letter-spacing:-.3px}
+  .burl{font-size:10.5px;color:var(--ink2);font-weight:600;margin-top:1px;letter-spacing:-.1px}
+  .bstat{
+    margin-left:auto;font-size:10px;font-weight:800;color:#3E8C5C;
+    background:#EAF6EE;border:1px solid #D3EBDC;padding:3px 8px;border-radius:999px;
+    white-space:nowrap;flex:0 0 auto;
+  }
+  .bstat.warm{color:#B0692F;background:#FDF1E6;border-color:#F2DCC4}
+  .bstat.soft{color:#8A7A66;background:#F3F1EC;border-color:#E6E0D6}
+  .bbl{list-style:none;margin:10px 0 0;padding:0}
+  .bbl li{
+    display:flex;gap:7px;font-size:11.5px;font-weight:600;color:#5F4736;
+    padding:6px 0;border-top:1px dashed #F0E3D1;line-height:1.45;letter-spacing:-.2px;
+  }
+  .bbl li:first-child{border-top:none;padding-top:2px}
+  .bbl .k{flex:0 0 15px;text-align:center;font-size:12px;line-height:1.4}
+  .bbl b{font-weight:800;color:#4A3428}
+  .filters{display:flex;gap:6px;margin:0 0 10px}
+  .fbtn{
+    appearance:none;font-family:inherit;border:1px solid var(--line);background:#FFFDF9;
+    color:#7B5C44;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;
+    cursor:pointer;transition:background .16s,color .16s;letter-spacing:-.3px;
+  }
+  .fbtn.on{background:var(--brown);border-color:var(--brown);color:#FFF8EE}
+  .fbtn:active{transform:scale(.97)}
+  .pubcount{font-size:10.5px;font-weight:700;color:#9C8571;margin:0 0 4px}
+  .publist{border-top:1px solid #F3E8D7}
+  .pub{
+    display:flex;gap:8px;align-items:flex-start;padding:9px 0;
+    border-bottom:1px solid #F6EDDF;text-decoration:none;color:inherit;
+  }
+  .pub:last-child{border-bottom:none;padding-bottom:2px}
+  .pubdate{
+    flex:0 0 44px;font-size:10px;font-weight:800;color:#9C8069;
+    letter-spacing:-.3px;line-height:1.3;padding-top:1px;
+  }
+  .pubtime{display:block;font-size:9px;color:#B29A85;font-weight:700;margin-top:2px}
+  .pubch{
+    flex:0 0 auto;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;
+    margin-top:1px;white-space:nowrap;line-height:1.4;
+  }
+  .pubch.ti{background:#FDEDE4;color:#B0612F;border:1px solid #F4DCCB}
+  .pubch.nv{background:#EAF6EE;color:#2E8B57;border:1px solid #D3EBDC}
+  .pubtitle{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:#4A3428;line-height:1.45;letter-spacing:-.2px}
+  .pub:active .pubtitle{color:var(--brown)}
+  .bnote{
+    margin-top:11px;font-size:10.5px;font-weight:600;color:#8B735E;
+    background:#FBF6EE;border-radius:10px;padding:8px 10px;line-height:1.55;
+  }
+
   /* ── footer ── */
   footer{
     margin:18px 2px 0;padding-top:14px;border-top:1px solid #EEE0CB;
@@ -251,6 +307,7 @@
     <button class="tab on" data-tab="map"><span class="ic">🗺️</span>오피스 맵</button>
     <button class="tab" data-tab="tasks"><span class="ic">📋</span>작업실</button>
     <button class="tab" data-tab="status"><span class="ic">📊</span>비서현황</button>
+    <button class="tab" data-tab="blog"><span class="ic">📈</span>블로그 성과</button>
     <button class="tab" data-tab="memo"><span class="ic">📝</span>메모</button>
   </nav>
 
@@ -267,6 +324,7 @@
         <span class="chip">🧸 클레이</span>
         <span class="chip">🟢 4개 구역 가동</span>
         <span class="chip">⏰ 자동화 13건</span>
+        <span class="chip">📈 블로그 성과 탭</span>
       </div>
 
       <div class="mapwrap">
@@ -300,19 +358,19 @@
       <div class="task">
         <div class="when"><b>11:00</b><span>매일</span></div>
         <div class="body"><div class="tt">✍️ 티스토리 생활법률 2편 <span class="tag">가동</span></div>
-        <div class="td">애드센스 심사용 정보성 글 작성·발행</div></div>
+        <div class="td">애드센스 심사용 정보성 글 작성·발행 · 11-29 /51·/52 완료</div></div>
       </div>
 
       <div class="task">
         <div class="when"><b>14:00</b><span>매일</span></div>
         <div class="body"><div class="tt">📰 네이버 블로그 2편 <span class="tag">가동</span></div>
-        <div class="td">'시사 정보'·'살림 영양 상식' 각 1편 발행</div></div>
+        <div class="td">'시사 정보'·'살림 영양 상식' 각 1편 발행 · 11-29 2편 완료</div></div>
       </div>
 
       <div class="task">
         <div class="when"><b>10:30</b><span>화·금</span></div>
         <div class="body"><div class="tt">🏢 경매 연재 초안 검수 <span class="tag warm">승인 후 발행</span></div>
-        <div class="td">특급 과외 연재 — 대장님 승인 후에만 발행</div></div>
+        <div class="td">특급 과외 연재 — 8강 /48 발행 완료 · 9강 12-01 검수</div></div>
       </div>
 
       <div class="task">
@@ -323,13 +381,13 @@
 
       <div class="task">
         <div class="when"><b>10:00</b><span>매월 28일</span></div>
-        <div class="body"><div class="tt">▶️ 유튜브 결제일 알림 <span class="tag soon">내일</span></div>
-        <div class="td">11월은 포인트로 결제 — 로그인 안내 예정</div></div>
+        <div class="body"><div class="tt">▶️ 유튜브 결제일 알림 <span class="tag soft">확인 대기</span></div>
+        <div class="td">11-28 인도 결제 막힘 — 요금제 전환·알림 정리 여부 대장님 결정 대기</div></div>
       </div>
 
       <div class="task">
         <div class="when"><b>11:50</b><span>12-01</span></div>
-        <div class="body"><div class="tt">💇 알팀헤어 조원장 예약 오픈 <span class="tag warm">4일 전</span></div>
+        <div class="body"><div class="tt">💇 알팀헤어 조원장 예약 오픈 <span class="tag warm">2일 전</span></div>
         <div class="td">12:00 정각 네이버 예약 광클 (2027년 1~2월분)</div></div>
       </div>
 
@@ -377,50 +435,232 @@
       </div>
 
       <div class="card">
-        <div class="sec-title" style="margin-bottom:14px">📅 2026년 11월 27일 (금) 타임라인</div>
+        <div class="sec-title" style="margin-bottom:14px">📅 2026년 11월 29일 (일) 타임라인</div>
         <div class="tl">
           <div class="tl-item">
             <div class="tl-time">07:00</div>
-            <div class="tl-text">☀️ 아침 브리핑 발행</div>
-            <div class="tl-desc">구로1동 동네 소식 + 오늘 일정 정리</div>
+            <div class="tl-text">☀️ 아침 브리핑 전달</div>
+            <div class="tl-desc">구로1동 소식 + 오늘 일정 정리</div>
           </div>
           <div class="tl-item">
             <div class="tl-time">08:35</div>
             <div class="tl-text">🍽️ 유니크 음식점 수집</div>
-            <div class="tl-desc">용가회전훠궈 신규 발굴·누적 저장</div>
+            <div class="tl-desc">이번 주말 후보 1곳 신규 발굴·누적</div>
           </div>
           <div class="tl-item">
-            <div class="tl-time">09:03</div>
-            <div class="tl-text">🔍 서치콘솔 색인 확인</div>
-            <div class="tl-desc">/39 · /40 · /41 색인 등록 확인</div>
+            <div class="tl-time">11:19</div>
+            <div class="tl-text">✍️ 티스토리 /51 발행</div>
+            <div class="tl-desc">임금체불 신고 · 노동감독관 조사·수사 분리</div>
           </div>
           <div class="tl-item">
-            <div class="tl-time">10:40</div>
-            <div class="tl-text">🏢 경매 8강 초안 작성</div>
-            <div class="tl-desc">대장님 검수 대기 상태로 전달</div>
+            <div class="tl-time">11:23</div>
+            <div class="tl-text">✍️ 티스토리 /52 발행</div>
+            <div class="tl-desc">연말정산 간소화자료 동의</div>
           </div>
           <div class="tl-item">
-            <div class="tl-time">11:25</div>
-            <div class="tl-text">🚚 화물차 통합공제 요율 분석</div>
-            <div class="tl-desc">차량 공제 요율 비교·정리</div>
+            <div class="tl-time">14:17</div>
+            <div class="tl-text">📰 네이버 1편 발행</div>
+            <div class="tl-desc">저축성보험 만기 후 연금 전환</div>
           </div>
           <div class="tl-item">
-            <div class="tl-time">14:30</div>
-            <div class="tl-text">📰 네이버 블로그 2편 발행</div>
-            <div class="tl-desc">시사 정보 · 살림 영양 상식 각 1편</div>
+            <div class="tl-time">14:25</div>
+            <div class="tl-text">📰 네이버 2편 발행</div>
+            <div class="tl-desc">건강검진 공복 시간 3가지</div>
           </div>
           <div class="tl-item">
-            <div class="tl-time">14:50</div>
-            <div class="tl-text">✍️ 티스토리 /46 · /47 발행 완료</div>
-            <div class="tl-desc">본문 이미지·대표이미지 라이브 검증까지 완료</div>
+            <div class="tl-time">19:58</div>
+            <div class="tl-text">🛰️ X 트렌드 레이더 반영</div>
+            <div class="tl-desc">티스토리 11시 · 네이버 14시 스케줄에 적용</div>
           </div>
           <div class="tl-item soft">
-            <div class="tl-time">내일 10:00</div>
-            <div class="tl-text">▶️ 유튜브 결제일 알림</div>
-            <div class="tl-desc">포인트 결제 안내 예정</div>
+            <div class="tl-time">내일 11:00</div>
+            <div class="tl-text">✍️ 티스토리 2편 (X 트렌드 1일차)</div>
+            <div class="tl-desc">발행 직전 X 키워드 검색 병행</div>
+          </div>
+          <div class="tl-item soft">
+            <div class="tl-time">12-10 10:02</div>
+            <div class="tl-text">🔍 서치콘솔 색인·노출 점검</div>
+            <div class="tl-desc">결과로 애드센스 재심사 판단</div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ══════════ 블로그 성과 ══════════ -->
+    <section class="panel" id="p-blog">
+      <div class="card banner">
+        <span class="pill">📊 블로그 발행·유입 성과</span>
+        <h2>대장님, 오늘 4편이 쌓였어요</h2>
+        <p>티스토리 2편 · 네이버 2편 — 2026년 11월 29일 기준 누적표입니다.</p>
+      </div>
+
+      <div class="sum">
+        <div><b>4</b><span>오늘 발행</span></div>
+        <div><b>92</b><span>색인 등록</span></div>
+        <div><b>8강</b><span>경매 연재</span></div>
+      </div>
+
+      <div class="sec-title">🌱 채널별 현황</div>
+
+      <div class="card">
+        <div class="bhead">
+          <div class="bic">✍️</div>
+          <div>
+            <div class="bname">티스토리</div>
+            <div class="burl">lemonmilkt.tistory.com</div>
+          </div>
+          <div class="bstat">가동</div>
+        </div>
+        <ul class="bbl">
+          <li><span class="k">📝</span><span>생활법률 상식 — <b>매일 11:00 2편</b></span></li>
+          <li><span class="k">🏢</span><span>부동산 경매 실전 — <b>화·금 10:30</b>, 특급 과외 <b>8강(/48)</b>까지 발행</span></li>
+          <li><span class="k">🔗</span><span>최신 발행 <b>/52</b> · 연말정산 간소화자료 동의</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="bhead">
+          <div class="bic">📰</div>
+          <div>
+            <div class="bname">네이버 블로그</div>
+            <div class="burl">blog.naver.com/vminjungv84</div>
+          </div>
+          <div class="bstat">가동</div>
+        </div>
+        <ul class="bbl">
+          <li><span class="k">📰</span><span>시사 정보 — <b>매일 14:00 1편</b></span></li>
+          <li><span class="k">🥗</span><span>살림 영양 상식 — <b>매일 14:00 1편</b></span></li>
+          <li><span class="k">🔗</span><span>최신 발행 · 건강검진 공복 시간 3가지</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="bhead">
+          <div class="bic">🔍</div>
+          <div>
+            <div class="bname">구글 검색 유입</div>
+            <div class="burl">Search Console · 서치콘솔</div>
+          </div>
+          <div class="bstat warm">수집 중</div>
+        </div>
+        <ul class="bbl">
+          <li><span class="k">📄</span><span>색인 <b>92건</b> · 미색인 <b>42건</b> (11-23 기준 집계, 전부 정상 사유)</span></li>
+          <li><span class="k">📈</span><span><b>11-25부터</b> 검색 노출 수집 시작 — 11-27 알림 수신</span></li>
+          <li><span class="k">🔎</span><span>미색인은 <b>?page=1</b> 중복·robots 차단·난수 404 등 — 글 손상 없음</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="bhead">
+          <div class="bic">💰</div>
+          <div>
+            <div class="bname">애드센스</div>
+            <div class="burl">AdSense · 재심사 대기</div>
+          </div>
+          <div class="bstat soft">판단 대기</div>
+        </div>
+        <ul class="bbl">
+          <li><span class="k">📋</span><span>11-24 반려 — 사유 <b>'가치가 별로 없는 콘텐츠'</b></span></li>
+          <li><span class="k">🧭</span><span><b>12-10</b> 서치콘솔 색인·노출 점검 결과로 재심사 판단</span></li>
+          <li><span class="k">✍️</span><span>심사용 생활법률 글 <b>매일 2편</b> 누적 중</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="bhead">
+          <div class="bic">🛰️</div>
+          <div>
+            <div class="bname">X 실시간 트렌드 레이더</div>
+            <div class="burl">신규 적용 · 계정 연결 불필요</div>
+          </div>
+          <div class="bstat warm">11-30 시작</div>
+        </div>
+        <ul class="bbl">
+          <li><span class="k">🛰️</span><span>발행 직전 <b>X(트위터) 키워드 검색</b>을 웹 검색과 병행</span></li>
+          <li><span class="k">🎯</span><span>지금 대중이 반응하는 <b>생활금융·건강</b> 이슈를 주제 후보로</span></li>
+          <li><span class="k">⏰</span><span>티스토리 <b>11:00</b> · 네이버 <b>14:00</b> 스케줄에 반영 완료 (11-29)</span></li>
+        </ul>
+      </div>
+
+      <div class="sec-title">📅 최근 발행 누적 <span style="font-weight:600;color:#A08A73">11-27 ~ 11-29</span></div>
+      <div class="filters">
+        <button class="fbtn on" data-filter="all">전체 13</button>
+        <button class="fbtn" data-filter="ti">티스토리 7</button>
+        <button class="fbtn" data-filter="nv">네이버 6</button>
+      </div>
+      <div class="card">
+        <div class="pubcount" id="pubcount">13건 표시 중</div>
+        <div class="publist">
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/51" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-29<span class="pubtime">11:19</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">임금체불 신고하면 어떻게 되나? 12월 8일부터 노동감독관이 조사와 수사를 나눕니다</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/52" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-29<span class="pubtime">11:23</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">연말정산 간소화자료 동의, 12월 1일부터인데 안 하면 어떻게 되나?</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224496899908" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-29<span class="pubtime">14:17</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">저축성보험 만기일 놓쳤다고 포기하지 마세요 · 12월 1일부터 만기 후 3년까지 연금으로 바꿀 수 있습니다</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224496906417" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-29<span class="pubtime">14:25</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">건강검진 전날 저녁 9시, 물 한 모금도 안 됩니다 · 8시간 공복이 아니라 '이 세 가지'가 결과를 바꿉니다</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/49" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-28<span class="pubtime">11:21</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">종부세 분납 300만 원 기준, 250만 원과 무엇이 다른가? 12월 15일 전 신청 방법</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/50" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-28<span class="pubtime">11:25</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">음주운전 조장 처벌, 차 키 건네면 3년 이하 징역? 2027년 6월 3일 시행과 지금의 방조죄</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224495872700" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-28<span class="pubtime">14:21</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">월세 세액공제 170만 원, 12월 31일 전입신고 안 하면 0원 됩니다 · 총급여 8,000만 원 이하가 받는 조건</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224495879127" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-28<span class="pubtime">14:28</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">브로콜리·시금치, 끓는 물에 5분 삶으면 비타민C 절반이 빠져나갑니다 · 찌면 10%대인 이유</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/48" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-27<span class="pubtime">23:45</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">[레몬밀크T의 특급 과외 8강] 대지권 미등기, 반값 아파트의 함정과 진짜 돈 되는 물건 구별법</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224494583669" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-27<span class="pubtime">14:17</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">청소년 교통비 20% 환급 12월 1일 시작 · 카드만 만들고 등록 안 하면 한 달 1만 원 그냥 버립니다</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/46" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-27<span class="pubtime">14:26</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">기준금리 3.25% 인상, 내 대출이자 얼마나 오르나? 금리인하요구권으로 낮추는 3단계</span>
+          </a>
+          <a class="pub" data-ch="nv" href="https://blog.naver.com/vminjungv84/224494596496" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-27<span class="pubtime">14:27</span></span>
+            <span class="pubch nv">네이버</span>
+            <span class="pubtitle">숙취, 숙취해소제로도 안 깨집니다 · 소주 한 병에 8시간, 송년회 전날 꼭 챙길 것</span>
+          </a>
+          <a class="pub" data-ch="ti" href="https://lemonmilkt.tistory.com/47" target="_blank" rel="noopener noreferrer">
+            <span class="pubdate">11-27<span class="pubtime">14:30</span></span>
+            <span class="pubch ti">티스토리</span>
+            <span class="pubtitle">건강보험료 소급 고지는 몇 년까지일까? 11월 27일부터 3년·6년 부과 기한과 허위 신고 가산금 40%</span>
+          </a>
+        </div>
+        <div class="bnote">💡 2026-11-29 기준 · 제목을 누르면 해당 글로 새 창이 열립니다. 매일 발행분은 이 표에 이어서 누적됩니다.</div>
+      </div>
+
+      <div class="past">⏭️ 다음 발행 — 11-30(월) 11:00 티스토리 2편 · 14:00 네이버 2편 (X 트렌드 레이더 첫 적용)</div>
     </section>
 
     <!-- ══════════ 메모 ══════════ -->
@@ -428,28 +668,28 @@
       <div class="sec-title">📌 대장님 확인 대기</div>
 
       <div class="memo">
-        <div class="mi">🏢</div>
-        <div class="head">
-          <div class="mt">경매 8강 초안 검수</div>
-          <div class="md">초안 작성 완료. 대장님 승인 전에는 발행하지 않습니다.</div>
-        </div>
-        <span class="flag">승인 대기</span>
-      </div>
-
-      <div class="memo">
         <div class="mi">📈</div>
         <div class="head">
-          <div class="mt">애드센스 색인 누적 후 재검토</div>
-          <div class="md">/39·/40·/41 색인 확인 완료. 누적 상황을 보며 재판단 예정.</div>
+          <div class="mt">12-10 서치콘솔 · 애드센스 재점검</div>
+          <div class="md">색인·노출을 다시 뽑아 보고 재심사 여부를 판단합니다. 예약 완료.</div>
         </div>
-        <span class="flag soft">관찰 중</span>
+        <span class="flag soft">예약</span>
       </div>
 
       <div class="memo">
-        <div class="mi">▶️</div>
+        <div class="mi">✍️</div>
         <div class="head">
-          <div class="mt">내일 10:00 유튜브 결제일</div>
-          <div class="md">11월은 포인트가 있어 로그인만 하면 됩니다. 알림 예정.</div>
+          <div class="mt">생활법률 글 양식 개편 방향</div>
+          <div class="md">7단계 고정 목차를 어떤 방향으로 바꿀지 대장님 지시를 기다리고 있습니다.</div>
+        </div>
+        <span class="flag">지시 대기</span>
+      </div>
+
+      <div class="memo">
+        <div class="mi">🏢</div>
+        <div class="head">
+          <div class="mt">경매 9강 초안 (12-01 화 10:30)</div>
+          <div class="md">8강 /48까지 발행 완료. 9강 초안을 검수받은 뒤 발행합니다.</div>
         </div>
         <span class="flag soft">예정</span>
       </div>
@@ -461,6 +701,15 @@
           <div class="md">11:50 대기 후 12:00 정각 광클. 원하는 날짜·시간대만 알려주세요.</div>
         </div>
         <span class="flag soft">준비</span>
+      </div>
+
+      <div class="memo">
+        <div class="mi">▶️</div>
+        <div class="head">
+          <div class="mt">유튜브 결제일 알림 정리</div>
+          <div class="md">11-28 인도 결제가 막혀 요금제 전환과 매월 28일 알림 유지 여부를 정해야 합니다.</div>
+        </div>
+        <span class="flag">결정 대기</span>
       </div>
 
       <div class="past" style="margin-top:14px">
@@ -495,32 +744,32 @@
     ji: {
       icon: '🎯', name: '지휘실', sub: '포그니 상주 · 전체 지휘', stat: '가동 중',
       rows: [
-        ['☀️', '아침 브리핑 07:00', '오늘 브리핑 발행 완료 — 대장님 하루를 여기서 엽니다'],
-        ['🏢', '경매 8강 초안', '작성 완료 · 대장님 검수 대기'],
-        ['🔍', '애드센스 색인 점검', '/39 · /40 · /41 색인 등록 확인 완료']
+        ['☀️', '아침 브리핑 07:00', '오늘 브리핑 전달 완료 — 대장님 하루를 여기서 엽니다'],
+        ['🏢', '경매 8강 발행 완료', '/48 대지권 미등기 — 11-27 23:45 발행 · 라이브 검증 완료'],
+        ['🔍', '검색 유입 수집', '색인 92건 · 11-25부터 노출 수집 시작 (11-27 알림)']
       ]
     },
     content: {
       icon: '✍️', name: '콘텐츠실', sub: '고양이 · 돌고래 비서 근무', stat: '오늘 4편',
       rows: [
-        ['✍️', '티스토리 생활법률 11:00', '/46 · /47 발행 · 이미지 검증 완료'],
+        ['✍️', '티스토리 생활법률 11:00', '/51 · /52 발행 완료 (11-29) · 이미지 검증 완료'],
         ['📰', '네이버 블로그 14:00', '시사 정보 · 살림 영양 상식 2편 발행 완료'],
-        ['🏢', '경매 연재 화·금 10:30', '8강 초안 작성 완료 (검수 대기)']
+        ['🛰️', 'X 트렌드 레이더', '11-30 발행부터 주제 선정에 반영']
       ]
     },
     benefit: {
-      icon: '🛒', name: '혜택실', sub: '양 비서 근무', stat: '대기 1건',
+      icon: '🛒', name: '혜택실', sub: '양 비서 근무', stat: '대기 2건',
       rows: [
         ['🎁', '쿠팡 체험단 화 15:58', '다음 회차 12-01 15:58 · 선착순 광클'],
-        ['💇', '알팀헤어 티켓팅', '12-01 11:50 대기 → 12:00 오픈']
+        ['💇', '알팀헤어 티켓팅', '12-01 11:50 대기 → 12:00 오픈 (2일 전)']
       ]
     },
     lounge: {
       icon: '☕', name: '라운지', sub: '토끼 비서 휴식 중', stat: '완료 7건',
       rows: [
-        ['✅', '오늘 완료 7건', '07:00 브리핑부터 14:50 발행 검증까지'],
-        ['⏰', '다음 알림', '11-28 10:00 유튜브 결제일 안내'],
-        ['📝', '확인 대기', '경매 8강 · 애드센스 재검토']
+        ['✅', '오늘 완료 7건', '07:00 브리핑부터 19:58 X 레이더 반영까지'],
+        ['⏰', '다음 알림', '11-30 11:00 X 트렌드 첫 적용 발행'],
+        ['📝', '확인 대기', '애드센스 재심사 · 생활법률 양식 개편']
       ]
     }
   };
@@ -553,6 +802,23 @@
 
   badgeBtns[0].classList.add('on');
   render('ji');
+
+  /* ── 블로그 성과 채널 필터 ── */
+  var fbtns = [].slice.call(document.querySelectorAll('.fbtn'));
+  var pubs = [].slice.call(document.querySelectorAll('.pub'));
+  var pubcount = document.getElementById('pubcount');
+  fbtns.forEach(function(f){
+    f.addEventListener('click', function(){
+      fbtns.forEach(function(x){ x.classList.toggle('on', x === f); });
+      var key = f.dataset.filter, n = 0;
+      pubs.forEach(function(p){
+        var show = (key === 'all' || p.dataset.ch === key);
+        p.style.display = show ? '' : 'none';
+        if (show) n++;
+      });
+      if (pubcount) pubcount.textContent = n + '건 표시 중';
+    });
+  });
 })();
 </script>
 </body>
